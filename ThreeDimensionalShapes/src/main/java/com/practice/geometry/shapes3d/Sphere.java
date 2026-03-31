@@ -1,0 +1,26 @@
+package com.practice.geometry.shapes3d;
+
+public class Sphere implements Shape3D {
+    private double radius;
+
+    public Sphere(double radius) {
+        if (radius <= 0) {
+            throw new IllegalArgumentException("Radius must be positive");
+        }
+        this.radius = radius;
+    }
+
+    @Override
+    public double getVolume() {
+        return (4.0 / 3.0) * Math.PI * Math.pow(radius, 3);
+    }
+
+    @Override
+    public double getSurfaceArea() {
+        return 4 * Math.PI * Math.pow(radius, 2);
+    }
+
+    public double getRadius() {
+        return radius;
+    }
+}
